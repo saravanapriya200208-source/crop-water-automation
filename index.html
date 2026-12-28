@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crop Water Automation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="header">
+    <div>
+      <h1>🌱 Crop Water Automation</h1>
+      <p>Smart Agriculture Monitoring System</p>
+    </div>
+    <div class="connection">
+      <span id="connectionDot" class="dot"></span>
+      <span id="connection">Disconnected</span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="top-panel">
+      <div>
+        <h2>Live Dashboard</h2>
+        <p>Real-time sensor monitoring</p>
+      </div>
+      <button id="connectBtn" onclick="connectArduino()">
+        Connect Arduino
+      </button>
+    </section>
+
+    <section class="grid">
+
+      <article class="card">
+        <span class="symbol">🌿</span>
+        <h3>Crop Height</h3>
+        <div class="value" id="crop">-- cm</div>
+        <p>Ultrasonic Sensor 1</p>
+      </article>
+
+      <article class="card">
+        <span class="symbol">💧</span>
+        <h3>Tank Water Level</h3>
+        <div class="value" id="water">-- %</div>
+        <div class="progress">
+          <div id="waterBar"></div>
+        </div>
+        <p id="tankCondition">Waiting for data</p>
+      </article>
+
+      <article class="card">
+        <span class="symbol">🌡️</span>
+        <h3>Temperature</h3>
+        <div class="value" id="temperature">-- °C</div>
+        <p>DHT11 Sensor</p>
+      </article>
+
+      <article class="card">
+        <span class="symbol">💦</span>
+        <h3>Humidity</h3>
+        <div class="value" id="humidity">-- %</div>
+        <p>DHT11 Sensor</p>
+      </article>
+
+      <article class="card">
+        <span class="symbol">🌱</span>
+        <h3>Soil Moisture</h3>
+        <div class="value" id="soil">--</div>
+        <p id="soilStatus">Waiting for data</p>
+      </article>
+
+      <article class="card">
+        <span class="symbol">☀️</span>
+        <h3>Light Intensity</h3>
+        <div class="value" id="light">--</div>
+        <p id="lightStatus">Waiting for data</p>
+      </article>
+
+      <article class="card">
+        <span class="symbol">🌧️</span>
+        <h3>Rain Detection</h3>
+        <div class="value small-value" id="rain">--</div>
+        <p id="rainCondition">Waiting for data</p>
+      </article>
+
+    </section>
+
+    <section class="control-panel">
+      <h2>Motor Control</h2>
+      <p>Choose automatic or manual operation.</p>
+
+      <div class="mode-buttons">
+        <button class="auto-btn" onclick="setMode('AUTO')">
+          AUTO MODE
+        </button>
+        <button class="manual-btn" onclick="setMode('MANUAL')">
+          MANUAL MODE
+        </button>
+      </div>
+
+      <p class="mode-label">
+        Current Mode: <strong id="currentMode">AUTO</strong>
+      </p>
+
+      <div class="motor-status">
+        <span>Motor Status</span>
+        <strong id="motor">OFF</strong>
+      </div>
+
+      <div class="motor-buttons">
+        <button id="motorOnBtn" class="on-btn"
+          onclick="controlMotor('ON')" disabled>
+          MOTOR ON
+        </button>
+
+        <button id="motorOffBtn" class="off-btn"
+          onclick="controlMotor('OFF')" disabled>
+          MOTOR OFF
+        </button>
+      </div>
+
+      <p class="hint" id="motorHint">
+        Connect Arduino and select Manual Mode to control the motor.
+      </p>
+    </section>
+
+    <section class="recommendation">
+      <h2>System Recommendation</h2>
+      <p id="recommendation">Waiting for sensor data...</p>
+    </section>
+
+    <footer>
+      <p>Crop Water Automation | Smart Agriculture IoT Project</p>
+      <p>Last Updated: <span id="updated">--</span></p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
